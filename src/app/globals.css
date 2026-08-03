@@ -1,0 +1,381 @@
+@import "tailwindcss";
+@import "react-toastify/dist/ReactToastify.css";
+
+:root {
+  --background: #07070b;
+  --foreground: #f4f4f5;
+  --surface: rgba(255, 255, 255, 0.04);
+  --surface-strong: rgba(255, 255, 255, 0.08);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --color-border-subtle: var(--border-subtle);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --animate-shimmer: shimmer 2.5s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family:
+    var(--font-sans),
+    system-ui,
+    -apple-system,
+    sans-serif;
+  background-image:
+    radial-gradient(at 12% 18%, rgba(99, 102, 241, 0.12) 0px, transparent 50%),
+    radial-gradient(at 85% 12%, rgba(217, 70, 239, 0.1) 0px, transparent 55%),
+    radial-gradient(at 50% 95%, rgba(14, 165, 233, 0.08) 0px, transparent 55%);
+}
+
+::selection {
+  background: rgba(217, 70, 239, 0.4);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* ───────────── Toast — fancy override ───────────── */
+
+@property --toast-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.Toastify {
+  --toastify-toast-width: 400px;
+  --toastify-toast-min-height: 68px;
+  --toastify-toast-bd-radius: 18px;
+}
+
+.Toastify__toast-container {
+  perspective: 1200px;
+}
+
+.Toastify__toast {
+  position: relative;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 16px 16px 16px 20px;
+  background:
+    radial-gradient(
+      85% 65% at 0% 0%,
+      var(--toast-glow-a, rgba(99, 102, 241, 0.5)),
+      transparent 55%
+    ),
+    radial-gradient(
+      85% 65% at 100% 100%,
+      var(--toast-glow-b, rgba(217, 70, 239, 0.4)),
+      transparent 55%
+    ),
+    radial-gradient(
+      120% 80% at 50% 50%,
+      var(--toast-glow-c, rgba(236, 72, 153, 0.18)),
+      transparent 70%
+    ),
+    linear-gradient(
+      135deg,
+      var(--toast-bg-from, rgba(30, 22, 55, 0.95)),
+      var(--toast-bg-to, rgba(16, 12, 32, 0.95))
+    ) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  box-shadow:
+    0 32px 64px -16px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(255, 255, 255, 0.05) inset,
+    0 1px 0 0 rgba(255, 255, 255, 0.1) inset;
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  color: #f4f4f5;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  overflow: hidden;
+  transform-style: preserve-3d;
+}
+
+/* Rotating conic-gradient accent border */
+.Toastify__toast::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--toast-angle, 0deg),
+    transparent 0deg,
+    transparent 200deg,
+    var(--toast-accent-a, rgba(217, 70, 239, 0.95)) 270deg,
+    var(--toast-accent-b, rgba(99, 102, 241, 0.95)) 310deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: toast-border-rotate 5s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Shimmer sheen sweep on mount */
+.Toastify__toast::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.18) 50%,
+    transparent 70%
+  );
+  transform: translateX(-120%) skewX(-12deg);
+  animation: toast-shimmer 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.25s 1 forwards;
+  pointer-events: none;
+  z-index: 2;
+  mix-blend-mode: overlay;
+}
+
+@keyframes toast-border-rotate {
+  to {
+    --toast-angle: 360deg;
+  }
+}
+
+@keyframes toast-shimmer {
+  to {
+    transform: translateX(120%) skewX(-12deg);
+  }
+}
+
+/* Type-specific accent + tinted glass background */
+.Toastify__toast--success {
+  --toast-accent-a: rgba(52, 211, 153, 0.95);
+  --toast-accent-b: rgba(20, 184, 166, 0.95);
+  --toast-glow-a: rgba(52, 211, 153, 0.45);
+  --toast-glow-b: rgba(20, 184, 166, 0.35);
+  --toast-glow-c: rgba(45, 212, 191, 0.18);
+  --toast-bg-from: rgba(8, 38, 30, 0.95);
+  --toast-bg-to: rgba(6, 22, 20, 0.95);
+  box-shadow:
+    0 32px 64px -16px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(52, 211, 153, 0.2) inset,
+    0 1px 0 0 rgba(167, 243, 208, 0.15) inset,
+    -2px 0 50px rgba(52, 211, 153, 0.3);
+}
+
+.Toastify__toast--error {
+  --toast-accent-a: rgba(248, 113, 113, 0.95);
+  --toast-accent-b: rgba(244, 63, 94, 0.95);
+  --toast-glow-a: rgba(248, 113, 113, 0.45);
+  --toast-glow-b: rgba(244, 63, 94, 0.35);
+  --toast-glow-c: rgba(251, 113, 133, 0.18);
+  --toast-bg-from: rgba(50, 12, 20, 0.95);
+  --toast-bg-to: rgba(28, 8, 14, 0.95);
+  box-shadow:
+    0 32px 64px -16px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(248, 113, 113, 0.2) inset,
+    0 1px 0 0 rgba(254, 205, 211, 0.15) inset,
+    -2px 0 50px rgba(248, 113, 113, 0.3);
+}
+
+.Toastify__toast--warning {
+  --toast-accent-a: rgba(251, 191, 36, 0.95);
+  --toast-accent-b: rgba(249, 115, 22, 0.95);
+  --toast-glow-a: rgba(251, 191, 36, 0.4);
+  --toast-glow-b: rgba(249, 115, 22, 0.3);
+  --toast-glow-c: rgba(253, 224, 71, 0.18);
+  --toast-bg-from: rgba(50, 30, 8, 0.95);
+  --toast-bg-to: rgba(30, 18, 6, 0.95);
+  box-shadow:
+    0 32px 64px -16px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(251, 191, 36, 0.2) inset,
+    0 1px 0 0 rgba(254, 240, 138, 0.15) inset,
+    -2px 0 50px rgba(251, 191, 36, 0.3);
+}
+
+.Toastify__toast--info,
+.Toastify__toast--default {
+  --toast-accent-a: rgba(217, 70, 239, 0.95);
+  --toast-accent-b: rgba(99, 102, 241, 0.95);
+  --toast-glow-a: rgba(99, 102, 241, 0.45);
+  --toast-glow-b: rgba(217, 70, 239, 0.4);
+  --toast-glow-c: rgba(236, 72, 153, 0.2);
+  --toast-bg-from: rgba(30, 22, 55, 0.95);
+  --toast-bg-to: rgba(16, 12, 32, 0.95);
+  box-shadow:
+    0 32px 64px -16px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(129, 140, 248, 0.2) inset,
+    0 1px 0 0 rgba(199, 210, 254, 0.15) inset,
+    -2px 0 50px rgba(129, 140, 248, 0.3);
+}
+
+.Toastify__toast-body {
+  padding: 0;
+  align-items: center;
+  gap: 12px;
+  color: #f4f4f5;
+  position: relative;
+  z-index: 3;
+}
+
+.Toastify__toast-body > div:last-child {
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.Toastify__toast-icon {
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.Toastify__close-button {
+  position: relative;
+  z-index: 3;
+}
+
+/* Progress bar with animated glow */
+.Toastify__progress-bar {
+  height: 3px;
+  bottom: 0;
+  opacity: 0.95;
+  z-index: 3;
+  box-shadow: 0 0 12px currentColor;
+}
+
+.Toastify__progress-bar--success {
+  background: linear-gradient(90deg, rgba(52, 211, 153, 1), rgba(20, 184, 166, 1)) !important;
+  color: rgba(52, 211, 153, 0.6);
+}
+
+.Toastify__progress-bar--error {
+  background: linear-gradient(90deg, rgba(248, 113, 113, 1), rgba(244, 63, 94, 1)) !important;
+  color: rgba(248, 113, 113, 0.6);
+}
+
+.Toastify__progress-bar--warning {
+  background: linear-gradient(90deg, rgba(251, 191, 36, 1), rgba(249, 115, 22, 1)) !important;
+  color: rgba(251, 191, 36, 0.6);
+}
+
+.Toastify__progress-bar--info,
+.Toastify__progress-bar--default {
+  background: linear-gradient(
+    90deg,
+    rgba(99, 102, 241, 1),
+    rgba(217, 70, 239, 1),
+    rgba(236, 72, 153, 1)
+  ) !important;
+  color: rgba(217, 70, 239, 0.55);
+  background-size: 200% 100% !important;
+  animation: toast-progress-shift 3s linear infinite;
+}
+
+@keyframes toast-progress-shift {
+  to {
+    background-position: 200% 0;
+  }
+}
+
+/* 3D entry / exit */
+@keyframes toast-slide-in {
+  0% {
+    transform: translate3d(120%, 0, 0) scale(0.85) rotateY(18deg);
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1) rotateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes toast-slide-out {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1) rotateY(0);
+    opacity: 1;
+    filter: blur(0px);
+  }
+  100% {
+    transform: translate3d(120%, 0, 0) scale(0.9) rotateY(-12deg);
+    opacity: 0;
+    filter: blur(2px);
+  }
+}
+
+.Toastify__slide-enter--top-right,
+.Toastify__slide-enter--bottom-right {
+  animation-name: toast-slide-in;
+  animation-duration: 0.6s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.Toastify__slide-exit--top-right,
+.Toastify__slide-exit--bottom-right {
+  animation-name: toast-slide-out;
+  animation-duration: 0.35s;
+  animation-timing-function: cubic-bezier(0.55, 0, 0.85, 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Toastify__toast::before,
+  .Toastify__toast::after,
+  .Toastify__progress-bar--info,
+  .Toastify__progress-bar--default {
+    animation: none !important;
+  }
+}

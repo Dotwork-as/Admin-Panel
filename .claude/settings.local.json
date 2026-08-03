@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(bun --version)",
+      "Bash(bunx create-next-app@latest . --typescript --tailwind --app --src-dir --import-alias \"@/*\" --use-bun --eslint --turbopack --yes)",
+      "Bash(bun add *)",
+      "Bash(bun run *)",
+      "Bash(echo \"PID=$!\")",
+      "Read(//private/tmp/**)",
+      "Bash(curl -sS -o /tmp/home.html -w \"HTTP_STATUS=%{http_code}\\\\n\" http://localhost:3000/)",
+      "Read(//tmp/**)"
+    ]
+  }
+}
